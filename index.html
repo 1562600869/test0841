@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>刺绣作品进度追踪</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧵 刺绣作品进度追踪</h1>
+            <p class="subtitle">记录每件作品的美好旅程</p>
+        </header>
+
+        <section class="add-section">
+            <button id="addBtn" class="add-btn">+ 添加新作品</button>
+        </section>
+
+        <div id="modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <h2 id="modalTitle">添加新作品</h2>
+                <form id="workForm">
+                    <input type="hidden" id="workId">
+                    
+                    <div class="form-group">
+                        <label for="workName">作品名 *</label>
+                        <input type="text" id="workName" required placeholder="如：牡丹花开">
+                    </div>
+
+                    <div class="form-group">
+                        <label>图案类型 *</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="patternType" value="花卉" required> 花卉</label>
+                            <label><input type="radio" name="patternType" value="动物"> 动物</label>
+                            <label><input type="radio" name="patternType" value="风景"> 风景</label>
+                            <label><input type="radio" name="patternType" value="人物"> 人物</label>
+                            <label><input type="radio" name="patternType" value="几何"> 几何</label>
+                            <label><input type="radio" name="patternType" value="其他"> 其他</label>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="width">绣布宽 (cm) *</label>
+                            <input type="number" id="width" required min="1" placeholder="30">
+                        </div>
+                        <div class="form-group">
+                            <label for="height">绣布高 (cm) *</label>
+                            <input type="number" id="height" required min="1" placeholder="40">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>用线颜色（可多选）*</label>
+                        <div class="color-group" id="colorGroup">
+                            <label><input type="checkbox" value="红色" data-color="#e74c3c"> <span class="color-dot" style="background:#e74c3c"></span>红色</label>
+                            <label><input type="checkbox" value="橙色" data-color="#e67e22"> <span class="color-dot" style="background:#e67e22"></span>橙色</label>
+                            <label><input type="checkbox" value="黄色" data-color="#f1c40f"> <span class="color-dot" style="background:#f1c40f"></span>黄色</label>
+                            <label><input type="checkbox" value="绿色" data-color="#2ecc71"> <span class="color-dot" style="background:#2ecc71"></span>绿色</label>
+                            <label><input type="checkbox" value="青色" data-color="#1abc9c"> <span class="color-dot" style="background:#1abc9c"></span>青色</label>
+                            <label><input type="checkbox" value="蓝色" data-color="#3498db"> <span class="color-dot" style="background:#3498db"></span>蓝色</label>
+                            <label><input type="checkbox" value="紫色" data-color="#9b59b6"> <span class="color-dot" style="background:#9b59b6"></span>紫色</label>
+                            <label><input type="checkbox" value="粉色" data-color="#fd79a8"> <span class="color-dot" style="background:#fd79a8"></span>粉色</label>
+                            <label><input type="checkbox" value="棕色" data-color="#8b4513"> <span class="color-dot" style="background:#8b4513"></span>棕色</label>
+                            <label><input type="checkbox" value="黑色" data-color="#2c3e50"> <span class="color-dot" style="background:#2c3e50"></span>黑色</label>
+                            <label><input type="checkbox" value="白色" data-color="#ecf0f1"> <span class="color-dot" style="background:#ecf0f1"></span>白色</label>
+                            <label><input type="checkbox" value="灰色" data-color="#95a5a6"> <span class="color-dot" style="background:#95a5a6"></span>灰色</label>
+                            <label><input type="checkbox" value="金色" data-color="#d4af37"> <span class="color-dot" style="background:#d4af37"></span>金色</label>
+                            <label><input type="checkbox" value="银色" data-color="#c0c0c0"> <span class="color-dot" style="background:#c0c0c0"></span>银色</label>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startDate">开始日期 *</label>
+                            <input type="date" id="startDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="endDate">预计完成日期 *</label>
+                            <input type="date" id="endDate" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>作品状态</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="status" value="进行中" checked> 进行中</label>
+                            <label><input type="radio" name="status" value="暂停"> 暂停</label>
+                            <label><input type="radio" name="status" value="已完成"> 已完成</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">保存</button>
+                </form>
+            </div>
+        </div>
+
+        <section class="filter-section">
+            <div class="filter-group">
+                <span class="filter-label">状态筛选：</span>
+                <button class="filter-btn active" data-filter="all">全部</button>
+                <button class="filter-btn" data-filter="进行中">进行中</button>
+                <button class="filter-btn" data-filter="已完成">已完成</button>
+                <button class="filter-btn" data-filter="暂停">暂停</button>
+            </div>
+        </section>
+
+        <section class="gantt-section">
+            <h2>📊 进度甘特图</h2>
+            <div class="gantt-container">
+                <div class="gantt-header">
+                    <div class="gantt-title-col">作品名称</div>
+                    <div class="gantt-timeline" id="ganttTimeline"></div>
+                </div>
+                <div class="gantt-body">
+                    <canvas id="ganttCanvas"></canvas>
+                </div>
+            </div>
+            <div class="gantt-legend">
+                <span class="legend-item"><span class="legend-color" style="background:#ddd"></span>未开始</span>
+                <span class="legend-item"><span class="legend-color" style="background:#3498db"></span>起稿</span>
+                <span class="legend-item"><span class="legend-color" style="background:#9b59b6"></span>转印</span>
+                <span class="legend-item"><span class="legend-color" style="background:#e67e22"></span>绣制</span>
+                <span class="legend-item"><span class="legend-color" style="background:#1abc9c"></span>收边</span>
+                <span class="legend-item"><span class="legend-color" style="background:#2ecc71"></span>装裱</span>
+                <span class="legend-item"><span class="legend-color" style="background:#27ae60"></span>已完成</span>
+            </div>
+        </section>
+
+        <section class="works-section">
+            <h2>📋 作品列表</h2>
+            <div id="worksList" class="works-list"></div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
